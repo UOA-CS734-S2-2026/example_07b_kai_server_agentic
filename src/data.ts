@@ -367,11 +367,18 @@ export const store = {
 
 // Every 15 seconds the food runs out a little more, so a client that re-fetches
 // visibly sees the numbers fall and events die during a single lecture.
+//
+// Gentler than the v2 server's decay, which took 0, 1 or 2 portions from every
+// event on every tick and stripped the whole campus bare inside an hour. That
+// was fine for a five minute REST demo and useless for a server left running
+// through a lecture. Now each event has a one in three chance of losing one
+// portion per tick: the numbers still visibly fall, and there is still food an
+// hour later. POST /reset puts it all back regardless.
 function decay(): void {
   const changes: string[] = [];
   for (const event of events) {
     if (event.portionsLeft <= 0) continue;
-    const eaten = Math.floor(Math.random() * 3); // 0, 1 or 2
+    const eaten = Math.random() < 1 / 3 ? 1 : 0;
     if (eaten === 0) continue;
     event.portionsLeft = Math.max(0, event.portionsLeft - eaten);
     changes.push(
