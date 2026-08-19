@@ -1,0 +1,74 @@
+# COMPSCI 734 - example GraphQL operations for the v3 Kai Events server.
+# Paste these into Apollo Sandbox at http://localhost:3734/graphql.
+#
+# Lecture 08's step-by-step demo queries live in example_05_kai_server_graphql.
+# These are reference queries for Week 06: the shapes an agent, a concierge or
+# a digest service actually needs.
+
+# Everything, including events that have ended or have not started.
+query AllEvents {
+  events {
+    id
+    name
+    location
+    portionsLeft
+    isActive
+  }
+}
+
+# What is on right now. isActive folds in both tests: food left, and the
+# current time inside the event's window.
+query OnRightNow {
+  events(activeOnly: true) {
+    name
+    location
+    portionsLeft
+    endTime
+  }
+}
+
+# The question an agent is actually asked. Dietary filtering happens on the
+# server; distance filtering cannot, because the server does not know where
+# you are standing.
+# Variables: { "dietary": "vegan" }
+query WhatCanIEat($dietary: String) {
+  events(activeOnly: true, dietary: $dietary) {
+    name
+    description
+    location
+    lat
+    lng
+    portionsLeft
+    dietary
+    endTime
+  }
+}
+
+# Everything about one event, including who posted it.
+# Variables: { "id": "kai-bowls" }
+query OneEvent($id: ID!) {
+  event(id: $id) {
+    name
+    description
+    location
+    dietary
+    startTime
+    endTime
+    portionsLeft
+    isActive
+    postedBy {
+      name
+      dept
+    }
+  }
+}
+
+# A write, which returns the new state in the same round trip.
+# Variables: { "id": "free-samosas" }
+mutation Eat($id: ID!) {
+  eatPortion(id: $id) {
+    name
+    portionsLeft
+    isActive
+  }
+}

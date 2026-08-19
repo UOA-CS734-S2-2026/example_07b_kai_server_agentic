@@ -1,0 +1,27 @@
+{
+  "name": "kai_server_agentic",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "COMPSCI 734 Week 06 backend: the Kai Events server with a data model rich enough for agents",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@apollo/server": "5.5.1",
+    "@as-integrations/express5": "1.1.2",
+    "cors": "2.8.6",
+    "express": "5.2.1",
+    "graphql": "16.14.2"
+  },
+  "devDependencies": {
+    "@types/cors": "2.8.19",
+    "@types/express": "5.0.6",
+    "@types/node": "20.19.43",
+    "tsx": "4.23.6",
+    "typescript": "5.9.3"
+  }
+}
