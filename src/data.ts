@@ -83,7 +83,7 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u2',
     dietary: [],
     startsInMinutes: -45,
-    endsInMinutes: 75,
+    endsInMinutes: 240,
   },
   {
     id: 'seminar-catering',
@@ -97,7 +97,7 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u3',
     dietary: [],
     startsInMinutes: -20,
-    endsInMinutes: 40,
+    endsInMinutes: 210,
   },
   {
     id: 'club-barbecue',
@@ -111,7 +111,7 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u4',
     dietary: ['halal'],
     startsInMinutes: -30,
-    endsInMinutes: 90,
+    endsInMinutes: 260,
   },
   {
     id: 'free-samosas',
@@ -125,7 +125,7 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u1',
     dietary: ['vegetarian', 'vegan'],
     startsInMinutes: -15,
-    endsInMinutes: 45,
+    endsInMinutes: 200,
   },
   {
     id: 'bake-sale',
@@ -139,7 +139,7 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u2',
     dietary: ['vegetarian'],
     startsInMinutes: -60,
-    endsInMinutes: 30,
+    endsInMinutes: 180,
   },
   {
     id: 'pizza-night',
@@ -153,7 +153,7 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u3',
     dietary: [],
     startsInMinutes: -10,
-    endsInMinutes: 50,
+    endsInMinutes: 220,
   },
 
   // New in v3, City Campus.
@@ -169,7 +169,7 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u5',
     dietary: ['vegetarian', 'vegan', 'gluten-free'],
     startsInMinutes: -25,
-    endsInMinutes: 65,
+    endsInMinutes: 230,
   },
   {
     id: 'veggie-samosas',
@@ -183,7 +183,7 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u1',
     dietary: ['vegetarian', 'vegan', 'halal'],
     startsInMinutes: -5,
-    endsInMinutes: 55,
+    endsInMinutes: 195,
   },
   {
     id: 'fruit-crate',
@@ -197,7 +197,7 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u3',
     dietary: ['vegetarian', 'vegan', 'halal', 'gluten-free', 'nut-free'],
     startsInMinutes: -90,
-    endsInMinutes: 120,
+    endsInMinutes: 300,
   },
   {
     id: 'dumpling-social',
@@ -210,8 +210,8 @@ const INITIAL_EVENTS: EventSeed[] = [
     lng: 174.7671,
     postedById: 'u5',
     dietary: ['vegetarian'],
-    startsInMinutes: 25, // has not started yet
-    endsInMinutes: 85,
+    startsInMinutes: 45, // has not started yet
+    endsInMinutes: 300,
   },
   {
     id: 'chai-and-biscuits',
@@ -241,7 +241,7 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u6',
     dietary: ['vegetarian'],
     startsInMinutes: -35,
-    endsInMinutes: 55,
+    endsInMinutes: 250,
   },
   {
     id: 'newmarket-bbq',
@@ -255,7 +255,7 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u2',
     dietary: [],
     startsInMinutes: -40,
-    endsInMinutes: 80,
+    endsInMinutes: 240,
   },
   {
     id: 'epsom-vegan-hangi',
@@ -269,13 +269,19 @@ const INITIAL_EVENTS: EventSeed[] = [
     postedById: 'u5',
     dietary: ['vegetarian', 'vegan', 'halal', 'gluten-free'],
     startsInMinutes: -20,
-    endsInMinutes: 100,
+    endsInMinutes: 270,
   },
 ];
 
 // Times are seeded as offsets and turned into timestamps here, at build time,
 // so the data is always live relative to whenever the server started. A demo
 // that seeds fixed timestamps is a demo that is stale by the second lecture.
+//
+// The windows are generous - most events run for three or four hours - so a
+// server started before class is still serving live data an hour in. Two
+// events are deliberately outside their window: one has ended and one has not
+// begun, so that "on now" has something to exclude. POST /reset rebuilds all
+// of it relative to the moment you call it.
 function buildEvents(): EventRecord[] {
   const now = Date.now();
   return INITIAL_EVENTS.map(({ startsInMinutes, endsInMinutes, ...event }) => ({
